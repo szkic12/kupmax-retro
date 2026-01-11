@@ -1,0 +1,35 @@
+{
+  "3F2HIB2I": {
+    "messages": [
+      {
+        "id": "1758921939646",
+        "userId": "system",
+        "nickname": "System",
+        "avatar": "🔒",
+        "message": "Prywatny pokój utworzony przez qqla",
+        "timestamp": "2025-09-26T21:25:39.646Z",
+        "type": "system"
+      },
+      {
+        "id": "1758921957777",
+        "userId": "user_1758921939636_ppcwbn3f1",
+        "nickname": "qqla",
+        "avatar": "👤",
+        "message": "siemka",
+        "timestamp": "2025-09-26T21:25:57.777Z",
+        "type": "message"
+      }
+    ],
+    "users": [
+      {
+        "id": "user_1758921939636_ppcwbn3f1",
+        "nickname": "qqla",
+        "avatar": "👤",
+        "joinTime": "2025-09-26T21:25:39.646Z"
+      }
+    ],
+    "password": "qwert",
+    "created": "2025-09-26T21:25:39.646Z",
+    "creator": "qqla"
+  }
+}

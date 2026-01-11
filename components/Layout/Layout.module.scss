@@ -1,0 +1,38 @@
+.layoutContainer {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1rem 0;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.siteTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: -0.5px;
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+  .siteTitle {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .siteTitle {
+    font-size: 1.5rem;
+  }
+  
+  .header {
+    padding: 0.75rem 0;
+  }
+}

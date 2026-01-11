@@ -1,0 +1,46 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "name": "Pytania o produkty",
+      "description": "Zadawaj pytania o nasze retro produkty",
+      "icon": "🛒",
+      "threadCount": 0,
+      "lastActivity": "2025-09-28T15:56:29.299Z",
+      "color": "#4CAF50",
+      "order": 1
+    },
+    {
+      "id": "2",
+      "name": "Wspomnienia retro",
+      "description": "Dziel się wspomnieniami z dawnych czasów",
+      "icon": "📺",
+      "threadCount": 0,
+      "lastActivity": null,
+      "color": "#FF9800",
+      "order": 2
+    },
+    {
+      "id": "3",
+      "name": "Pomoc techniczna",
+      "description": "Problemy techniczne i pytania o działanie strony",
+      "icon": "🔧",
+      "threadCount": 0,
+      "lastActivity": null,
+      "color": "#2196F3",
+      "order": 3
+    },
+    {
+      "id": "4",
+      "name": "Ogólne dyskusje",
+      "description": "Rozmowy na różne tematy",
+      "icon": "💬",
+      "threadCount": 0,
+      "lastActivity": null,
+      "color": "#9C27B0",
+      "order": 4
+    }
+  ],
+  "threads": [],
+  "posts": []
+}

@@ -1,0 +1,176 @@
+/* FAQ Styles */
+.faqContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.sections {
+  margin-bottom: 3rem;
+}
+
+.section {
+  margin-bottom: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sectionHeader {
+  width: 100%;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.sectionHeader:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+.sectionHeader.active {
+  background: linear-gradient(135deg, #4c51bf 0%, #553c9a 100%);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.arrow {
+  font-size: 1.5rem;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.sectionContent {
+  background: #fff;
+}
+
+.questions {
+  padding: 0;
+}
+
+.question {
+  padding: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.question:last-child {
+  border-bottom: none;
+}
+
+.questionTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.8rem;
+}
+
+.answer {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+.answer strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.contact {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border-radius: 12px;
+  margin-top: 3rem;
+}
+
+.contact h2 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.contact p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.contact strong {
+  font-weight: 600;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .faqContainer {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .sectionHeader {
+    padding: 1rem;
+  }
+
+  .sectionHeader h2 {
+    font-size: 1.1rem;
+  }
+
+  .question {
+    padding: 1rem;
+  }
+
+  .questionTitle {
+    font-size: 1rem;
+  }
+
+  .answer {
+    font-size: 0.9rem;
+  }
+
+  .contact {
+    padding: 1.5rem;
+  }
+
+  .contact h2 {
+    font-size: 1.5rem;
+  }
+
+  .contact p {
+    font-size: 1rem;
+  }
+}

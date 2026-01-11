@@ -1,0 +1,139 @@
+@import "styles/settings/__settings";
+
+.homeGrid {
+  display: flex; 
+  flex-direction: column;
+  width: 100%;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 100%;
+}
+
+/* Tablet - większe ekrany */
+@media (min-width: 768px) {
+  .homeGrid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 1fr 1fr; 
+    gap: 1.5rem;
+    padding: 2rem;
+    grid-template-areas:
+      'rollup1 center rollup2'
+      'rollup3 center rollup4';
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 80vh;
+    min-height: 600px;
+  }
+}
+
+/* Desktop - duże ekrany */
+@media (min-width: 1024px) {
+  .homeGrid {
+    max-width: 1400px;
+    gap: 2rem;
+    padding: 3rem;
+  }
+}
+
+/* Mobile - małe ekrany */
+@media (max-width: 767px) {
+  .homeGrid {
+    gap: 0.75rem;
+    padding: 0.5rem;
+  }
+}
+
+// STYL WSPÓLNY DLA WSZYSTKICH KAFELKÓW
+.centerContent,
+.rollup1,
+.rollup2,
+.rollup3,
+.rollup4,
+.logoContainer { // Dodajemy nowy kontener do wspólnych stylów
+  position: relative; 
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #f0f2f5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// DEFINIUJEMY PROPORCJE
+.centerContent {
+  grid-area: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  width: 100%;
+}
+
+.rollup1,
+.rollup2,
+.rollup3,
+.rollup4 {
+  aspect-ratio: 1 / 1;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsywność dla kafelków */
+@media (max-width: 767px) {
+  .homeGrid {
+    height: auto;
+    min-height: auto;
+  }
+  
+  .centerContent {
+    aspect-ratio: 16 / 9;
+    min-height: 250px;
+  }
+  
+  .rollup1,
+  .rollup2,
+  .rollup3,
+  .rollup4 {
+    aspect-ratio: 1 / 1;
+    min-height: 150px;
+  }
+}
+
+// Style usunięte - nie używamy logo w nowym layoutcie
+
+// Przypisanie konkretnych obszarów do klas
+.rollup1 { grid-area: rollup1; }
+.rollup2 { grid-area: rollup2; }
+.rollup3 { grid-area: rollup3; }
+.rollup4 { grid-area: rollup4; }
+
+.description {
+  text-align: center;
+  line-height: 1.5;
+  font-size: 1.5rem;
+}
+
+.posts {
+  list-style: none;
+  padding-left: 0;
+  margin: -1rem 0;
+
+  & > li {
+    margin: 4em 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}

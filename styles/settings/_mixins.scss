@@ -1,0 +1,19 @@
+// Mixin for creating a Windows 95-style beveled border
+@mixin win95-bevel($pressed: false) {
+  // These variables are intentionally local to the mixin file
+  // to ensure it's self-contained.
+  $win95-light: #ffffff;
+  $win95-dark: #000000;
+
+  @if $pressed == false {
+    border-top: 2px solid $win95-light;
+    border-left: 2px solid $win95-light;
+    border-bottom: 2px solid $win95-dark;
+    border-right: 2px solid $win95-dark;
+  } @else {
+    border-top: 2px solid $win95-dark;
+    border-left: 2px solid $win95-dark;
+    border-bottom: 2px solid $win95-light;
+    border-right: 2px solid $win95-light;
+  }
+}

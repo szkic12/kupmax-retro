@@ -1,0 +1,129 @@
+/* Używamy @use zamiast przestarzałego @import dla nowoczesnego Sassa */
+@use "styles/settings/colors" as *;
+@import "styles/settings/__settings";
+
+.homeGrid {
+  display: flex; 
+  flex-direction: column;
+  width: 100%;
+  gap: 1.5rem; // Używamy rem dla lepszej skalowalności
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  .homeGrid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+    padding: 2rem;
+    grid-template-areas:
+      'rollup1 center rollup2'
+      'rollup3 center rollup4';
+    
+    // Ograniczamy szerokość na dużych ekranach dla lepszej czytelności
+    max-width: 1800px;
+    margin: 0 auto; // Centrujemy siatkę
+  }
+}
+
+// STYL WSPÓLNY DLA WSZYSTKICH KAFELKÓW - KLUCZ DO SUKCESU
+.centerContent,
+.rollup1,
+.rollup2,
+.rollup3,
+.rollup4 {
+  position: relative; 
+  overflow: hidden;
+  border-radius: 16px; // Łagodniejsze zaokrąglenie
+  background-color: #f0f2f5; // Subtelne tło
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); // Delikatny cień
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  // Efekt "unoszenia się" po najechaniu myszką
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// DEFINIUJEMY PROPORCJE - NAJWAŻNIEJSZA ZMIANA
+.centerContent {
+  grid-area: center;
+  aspect-ratio: 16 / 9; // Proporcje kinowe dla slidera
+}
+
+.rollup1,
+.rollup2,
+.rollup3,
+.rollup4 {
+  grid-area: rollup; // Nadajemy im wspólną nazwę dla uproszczenia
+  aspect-ratio: 1 / 1; // Proporcje kwadratu dla bocznych kafelków
+}
+
+// Przypisanie konkretnych obszarów
+.rollup1 { grid-area: rollup1; }
+.rollup2 { grid-area: rollup2; }
+.rollup3 { grid-area: rollup3; }
+.rollup4 { grid-area: rollup4; }
+
+// Style dla komponentu Rollup3D
+.rollupContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+
+.loader {
+  color: $color-gray-600;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.error {
+  color: #e53e3e; /* Czerwony kolor dla błędów */
+  text-align: center;
+  padding: 1rem;
+  
+  p {
+    margin: 0 0 0.5rem 0;
+    font-weight: bold;
+  }
+  
+  details {
+    font-size: 0.8rem;
+    color: $color-gray-600;
+  }
+}
+
+.externalLoader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  
+  p {
+    margin: 1rem 0 0 0;
+    color: $color-gray-600;
+    font-size: 0.9rem;
+  }
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid $color-gray-300;
+  border-top: 2px solid $color-primary;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

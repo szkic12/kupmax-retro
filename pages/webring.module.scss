@@ -1,0 +1,779 @@
+// RETRO WEBRING PAGE STYLES - Windows 95/98 Inspirowane
+
+// Zmienne kolorów retro Windows
+
+$win95-dark-blue: #000040;
+$win95-green: #008000;
+$win95-red: #ff0000;
+$win95-yellow: #ffff00;
+$win95-cyan: #00ffff;
+
+// Retro CRT efekty
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.98; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+// Główny kontener strony webring
+.webringPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #008080 0%, #004080 100%);
+  font-family: 'MS Sans Serif', 'Tahoma', 'Arial', sans-serif;
+  position: relative;
+  animation: crtFlicker 5s infinite;
+  
+  // CRT scanline effect
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 2px,
+      rgba(0, 255, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+    animation: scanline 8s linear infinite;
+  }
+}
+
+// Retro terminal window (Windows 95 style)
+.retroTerminal {
+  background: $win95-gray;
+  border: 2px solid;
+  border-top-color: $win95-white;
+  border-left-color: $win95-white;
+  border-bottom-color: $win95-dark-gray;
+  border-right-color: $win95-dark-gray;
+  margin: 20px auto;
+  max-width: 1200px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+// Terminal header (Windows 95 title bar)
+.terminalHeader {
+  background: linear-gradient(90deg, $win95-blue 0%, $win95-dark-blue 100%);
+  color: $win95-white;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: bold;
+  border-bottom: 2px solid $win95-dark-gray;
+  
+  .terminalButtons {
+    display: flex;
+    gap: 4px;
+    
+    span {
+      width: 16px;
+      height: 16px;
+      border: 2px solid;
+      border-top-color: $win95-white;
+      border-left-color: $win95-white;
+      border-bottom-color: $win95-dark-gray;
+      border-right-color: $win95-dark-gray;
+      background: $win95-gray;
+      cursor: pointer;
+      position: relative;
+      
+      &.close {
+        background: $win95-red;
+        
+        &::before {
+          content: '×';
+          position: absolute;
+          top: -2px;
+          left: 3px;
+          color: $win95-black;
+          font-weight: bold;
+          font-size: 14px;
+        }
+      }
+      
+      &.minimize {
+        &::before {
+          content: '_';
+          position: absolute;
+          top: -4px;
+          left: 4px;
+          color: $win95-black;
+          font-weight: bold;
+          font-size: 14px;
+        }
+      }
+      
+      &.maximize {
+        &::before {
+          content: '□';
+          position: absolute;
+          top: -2px;
+          left: 3px;
+          color: $win95-black;
+          font-weight: bold;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+  
+  .terminalTitle {
+    flex: 1;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+  }
+  
+  .terminalTime {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    opacity: 0.9;
+  }
+}
+
+// Page header section
+.pageHeader {
+  background: $win95-gray;
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: 2px solid $win95-dark-gray;
+  
+  .asciiArt {
+    margin-bottom: 20px;
+    
+    pre {
+      font-family: 'Courier New', monospace;
+      font-size: 8px;
+      line-height: 1;
+      color: $win95-green;
+      margin: 0;
+      text-shadow: 0 0 10px $win95-green;
+    }
+  }
+  
+  .title {
+    color: $win95-blue;
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 0 $win95-dark-gray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    .blinkingCursor {
+      color: $win95-green;
+      animation: blink 1s infinite;
+      font-size: 2rem;
+    }
+    
+    .version {
+      background: $win95-blue;
+      color: $win95-white;
+      padding: 2px 8px;
+      font-size: 1rem;
+      border: 2px solid;
+      border-top-color: $win95-white;
+      border-left-color: $win95-white;
+      border-bottom-color: $win95-dark-gray;
+      border-right-color: $win95-dark-gray;
+    }
+  }
+  
+  .subtitle {
+    p {
+      margin: 5px 0;
+      color: $win95-black;
+      font-size: 1.1rem;
+      font-weight: bold;
+      
+      &.subtitleSmall {
+        font-size: 0.9rem;
+        color: $win95-dark-gray;
+        font-weight: normal;
+      }
+    }
+  }
+}
+
+// Navigation section
+.navigationSection {
+  background: $win95-gray;
+  padding: 20px;
+  border-bottom: 2px solid $win95-dark-gray;
+  
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    background: $win95-blue;
+    color: $win95-white;
+    border: 2px solid;
+    border-top-color: $win95-white;
+    border-left-color: $win95-white;
+    border-bottom-color: $win95-dark-gray;
+    border-right-color: $win95-dark-gray;
+    
+    .sectionIcon {
+      font-size: 16px;
+    }
+    
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  }
+}
+
+// Add form section
+.addFormSection {
+  background: $win95-gray;
+  padding: 20px;
+  border: 2px solid;
+  border-top-color: $win95-white;
+  border-left-color: $win95-white;
+  border-bottom-color: $win95-dark-gray;
+  border-right-color: $win95-dark-gray;
+  margin-bottom: 20px;
+
+  .formHeader {
+    background: $win95-blue;
+    color: $win95-white;
+    padding: 8px 12px;
+    margin-bottom: 20px;
+    border: 2px solid;
+    border-top-color: $win95-white;
+    border-left-color: $win95-white;
+    border-bottom-color: $win95-dark-gray;
+    border-right-color: $win95-dark-gray;
+
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  }
+
+  .addForm {
+    display: grid;
+    gap: 15px;
+
+    .formGroup {
+      .formLabel {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: $win95-black;
+        font-size: 0.9rem;
+      }
+
+      .formInput,
+      .formTextarea,
+      .formSelect {
+        width: 100%;
+        padding: 6px 8px;
+        border: 2px solid;
+        border-top-color: $win95-dark-gray;
+        border-left-color: $win95-dark-gray;
+        border-bottom-color: $win95-white;
+        border-right-color: $win95-white;
+        background: $win95-white;
+        font-family: 'MS Sans Serif', sans-serif;
+        font-size: 0.9rem;
+
+        &:focus {
+          outline: 2px solid $win95-blue;
+          outline-offset: -2px;
+        }
+      }
+
+      .formTextarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+    }
+
+    .submitButton {
+      background: $win95-gray;
+      border: 2px solid;
+      border-top-color: $win95-white;
+      border-left-color: $win95-white;
+      border-bottom-color: $win95-dark-gray;
+      border-right-color: $win95-dark-gray;
+      padding: 8px 16px;
+      font-family: 'MS Sans Serif', sans-serif;
+      font-weight: bold;
+      color: $win95-black;
+      cursor: pointer;
+      transition: all 0.1s;
+
+      &:hover {
+        background: #d4d4d4;
+      }
+
+      &:active {
+        border-top-color: $win95-dark-gray;
+        border-left-color: $win95-dark-gray;
+        border-bottom-color: $win95-white;
+        border-right-color: $win95-white;
+      }
+    }
+  }
+}
+
+// Admin login section
+.adminLoginSection {
+  background: $win95-gray;
+  padding: 20px;
+  border-top: 2px solid $win95-white;
+  
+  .formHeader {
+    background: linear-gradient(135deg, #800080, #4b0082);
+    color: $win95-white;
+    padding: 8px 12px;
+    margin-bottom: 20px;
+    border: 2px solid;
+    border-top-color: $win95-white;
+    border-left-color: $win95-white;
+    border-bottom-color: $win95-dark-gray;
+    border-right-color: $win95-dark-gray;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  }
+  
+  .addForm {
+    display: grid;
+    gap: 15px;
+    
+    .formGroup {
+      .formLabel {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: $win95-black;
+        font-size: 0.9rem;
+      }
+      
+      .formInput,
+      .formTextarea,
+      .formSelect {
+        width: 100%;
+        padding: 6px 8px;
+        border: 2px solid;
+        border-top-color: $win95-dark-gray;
+        border-left-color: $win95-dark-gray;
+        border-bottom-color: $win95-white;
+        border-right-color: $win95-white;
+        background: $win95-white;
+        font-family: 'MS Sans Serif', sans-serif;
+        font-size: 0.9rem;
+        
+        &:focus {
+          outline: 2px solid $win95-blue;
+          outline-offset: -2px;
+        }
+      }
+      
+      .formTextarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+    }
+    
+    .submitButton {
+      background: $win95-gray;
+      border: 2px solid;
+      border-top-color: $win95-white;
+      border-left-color: $win95-white;
+      border-bottom-color: $win95-dark-gray;
+      border-right-color: $win95-dark-gray;
+      padding: 8px 16px;
+      font-family: 'MS Sans Serif', sans-serif;
+      font-weight: bold;
+      color: $win95-black;
+      cursor: pointer;
+      transition: all 0.1s;
+      
+      &:hover {
+        background: #d4d4d4;
+      }
+      
+      &:active {
+        border-top-color: $win95-dark-gray;
+        border-left-color: $win95-dark-gray;
+        border-bottom-color: $win95-white;
+        border-right-color: $win95-white;
+      }
+    }
+  }
+}
+
+// Stats section
+.statsSection {
+  background: $win95-gray;
+  padding: 20px;
+  border-bottom: 2px solid $win95-dark-gray;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  
+  .statsContainer {
+    flex: 1;
+    
+    h3 {
+      margin: 0 0 8px 0;
+      color: $win95-blue;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    
+    p {
+      margin: 0;
+      color: $win95-black;
+      font-size: 1rem;
+      
+      strong {
+        color: $win95-green;
+      }
+    }
+  }
+  
+  .addButton {
+    background: $win95-gray;
+    border: 2px solid;
+    border-top-color: $win95-white;
+    border-left-color: $win95-white;
+    border-bottom-color: $win95-dark-gray;
+    border-right-color: $win95-dark-gray;
+    padding: 8px 16px;
+    font-family: 'MS Sans Serif', sans-serif;
+    font-weight: bold;
+    color: $win95-black;
+    cursor: pointer;
+    transition: all 0.1s;
+    white-space: nowrap;
+    
+    &:hover {
+      background: #d4d4d4;
+    }
+    
+    &:active {
+      border-top-color: $win95-dark-gray;
+      border-left-color: $win95-dark-gray;
+      border-bottom-color: $win95-white;
+      border-right-color: $win95-white;
+    }
+  }
+
+  .adminButton {
+    background: linear-gradient(135deg, #800080, #4b0082);
+    color: white;
+    border: 2px solid;
+    border-top-color: $win95-white;
+    border-left-color: $win95-white;
+    border-bottom-color: $win95-dark-gray;
+    border-right-color: $win95-dark-gray;
+    padding: 8px 16px;
+    font-family: 'MS Sans Serif', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+    white-space: nowrap;
+    
+    &:hover {
+      background: linear-gradient(135deg, #4b0082, #800080);
+    }
+    
+    &:active {
+      border-top-color: $win95-dark-gray;
+      border-left-color: $win95-dark-gray;
+      border-bottom-color: $win95-white;
+      border-right-color: $win95-white;
+    }
+  }
+
+  .logoutButton {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+    border: 2px solid;
+    border-top-color: $win95-white;
+    border-left-color: $win95-white;
+    border-bottom-color: $win95-dark-gray;
+    border-right-color: $win95-dark-gray;
+    padding: 8px 16px;
+    font-family: 'MS Sans Serif', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+    white-space: nowrap;
+
+    &:hover {
+      background: linear-gradient(135deg, #c82333, #dc3545);
+    }
+
+    &:active {
+      border-top-color: $win95-dark-gray;
+      border-left-color: $win95-dark-gray;
+      border-bottom-color: $win95-white;
+      border-right-color: $win95-white;
+    }
+  }
+}
+
+// Delete button (admin only)
+.deleteButton {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  border: 2px solid;
+  border-top-color: $win95-white;
+  border-left-color: $win95-white;
+  border-bottom-color: $win95-dark-gray;
+  border-right-color: $win95-dark-gray;
+  padding: 0.3rem 0.8rem;
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 2px;
+
+  &:hover {
+    background: linear-gradient(135deg, #c82333, #bd2130);
+    transform: scale(1.05);
+  }
+
+  &:active {
+    border-top-color: $win95-dark-gray;
+    border-left-color: $win95-dark-gray;
+    border-bottom-color: $win95-white;
+    border-right-color: $win95-white;
+    transform: scale(0.98);
+  }
+}
+
+// Page footer
+.pageFooter {
+  background: $win95-gray;
+  padding: 20px;
+  border-top: 2px solid $win95-white;
+  
+  .footerArt {
+    text-align: center;
+    
+    pre {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      line-height: 1;
+      color: $win95-green;
+      margin: 0;
+      text-shadow: 0 0 5px $win95-green;
+    }
+  }
+}
+
+// Retro button styles (Windows 95)
+.retroButton {
+  background: $win95-gray;
+  border: 2px solid;
+  border-top-color: $win95-white;
+  border-left-color: $win95-white;
+  border-bottom-color: $win95-dark-gray;
+  border-right-color: $win95-dark-gray;
+  padding: 4px 12px;
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 11px;
+  color: $win95-black;
+  cursor: pointer;
+  transition: all 0.1s;
+  
+  &:hover:not(:disabled) {
+    background: #d4d4d4;
+  }
+  
+  &:active:not(:disabled) {
+    border-top-color: $win95-dark-gray;
+    border-left-color: $win95-dark-gray;
+    border-bottom-color: $win95-white;
+    border-right-color: $win95-white;
+  }
+  
+  &:disabled {
+    color: $win95-dark-gray;
+    cursor: not-allowed;
+  }
+}
+
+// Retro input styles
+.retroInput {
+  border: 2px solid;
+  border-top-color: $win95-dark-gray;
+  border-left-color: $win95-dark-gray;
+  border-bottom-color: $win95-white;
+  border-right-color: $win95-white;
+  background: $win95-white;
+  padding: 4px 6px;
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 11px;
+  
+  &:focus {
+    outline: 2px solid $win95-blue;
+    outline-offset: -2px;
+  }
+}
+
+// Retro select styles
+.retroSelect {
+  border: 2px solid;
+  border-top-color: $win95-dark-gray;
+  border-left-color: $win95-dark-gray;
+  border-bottom-color: $win95-white;
+  border-right-color: $win95-white;
+  background: $win95-white;
+  padding: 4px 6px;
+  font-family: 'MS Sans Serif', sans-serif;
+  font-size: 11px;
+  
+  &:focus {
+    outline: 2px solid $win95-blue;
+    outline-offset: -2px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .retroTerminal {
+    margin: 10px;
+  }
+
+  .pageHeader {
+    padding: 20px 15px;
+
+    .title {
+      font-size: 1.8rem;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .asciiArt pre {
+      font-size: 6px;
+    }
+  }
+
+  .navigationSection,
+  .addFormSection,
+  .adminLoginSection {
+    padding: 15px;
+  }
+
+  .statsSection {
+    flex-direction: column;
+    align-items: stretch;
+
+    .statsContainer {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .addButton,
+    .adminButton,
+    .logoutButton {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .terminalHeader {
+    font-size: 10px;
+
+    .terminalButtons span {
+      width: 14px;
+      height: 14px;
+    }
+
+    .terminalTime {
+      font-size: 9px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader {
+    .title {
+      font-size: 1.4rem;
+    }
+
+    .asciiArt pre {
+      font-size: 5px;
+    }
+  }
+
+  .addFormSection,
+  .adminLoginSection {
+    padding: 10px;
+
+    .addForm {
+      gap: 10px;
+
+      .formGroup {
+        .formInput,
+        .formTextarea,
+        .formSelect {
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+}
+
+// Print styles
+@media print {
+  .webringPage {
+    background: white !important;
+    
+    &::before {
+      display: none;
+    }
+  }
+  
+  .retroTerminal {
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+  }
+  
+  .terminalHeader {
+    background: #000 !important;
+    color: white !important;
+  }
+}

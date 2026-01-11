@@ -1,0 +1,101 @@
+@use "settings/__settings" as *;
+@import "style.css";
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: 'Press Start 2P', monospace;
+  background:
+    radial-gradient(1000px 600px at 10% 10%, rgba(0,255,255,.06), transparent 60%),
+    radial-gradient(900px 500px at 90% 20%, rgba(255,0,255,.05), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.06) 0 8px, transparent 8px 16px),
+    #008080;
+  color: #FFFFFF;
+}
+
+p {
+  line-height: 1.6;
+  margin: 1.2em 0;
+}
+
+ul {
+  padding-left: 1.2em;
+}
+
+a {
+  color: $color-primary;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+input {
+  &[type="text"],
+  &[type="search"],
+  &[type="email"] {
+    outline-offset: 0;
+    padding: 0.5em 0.8em;
+  }
+}
+
+figcaption {
+  color: $color-gray-500;
+  font-size: 0.9em;
+  text-align: center;
+  font-style: italic;
+  margin-top: 0.6em;
+}
+
+.sr-only {
+  display: block;
+  overflow: hidden;
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 0;
+  height: 0;
+}
+
+// Typography helpers
+h1, h2, h3, .retroHeading {
+  font-family: 'VT323', monospace;
+  line-height: 1.2;
+}
+
+.retroSmall {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+a, button, [role="button"], input, textarea, select {
+  &:focus-visible {
+    outline: 2px solid #ffd400;
+    outline-offset: 2px;
+  }
+}
+
+/* Retro scrollbar (WebKit) */
+*::-webkit-scrollbar { width: 12px; height: 12px; }
+*::-webkit-scrollbar-track {
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff; border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #000000; border-right: 2px solid #000000;
+}
+*::-webkit-scrollbar-thumb {
+  background: #808080;
+  border-top: 2px solid #000000; border-left: 2px solid #000000;
+  border-bottom: 2px solid #ffffff; border-right: 2px solid #ffffff;
+}
+*::-webkit-scrollbar-thumb:hover { background: #6e6e6e; }
+
+/* Firefox */
+* { scrollbar-color: #808080 #c0c0c0; scrollbar-width: thin; }

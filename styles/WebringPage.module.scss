@@ -1,0 +1,963 @@
+// RETRO WEBRING PAGE STYLES - Terminal/DOS inspired design
+
+// Retro color palette
+$terminal-green: #00ff00;
+$terminal-amber: #ffbf00;
+$terminal-cyan: #00ffff;
+$terminal-white: #f0f0f0;
+$terminal-red: #ff3333;
+$terminal-purple: #ff00ff;
+$terminal-dark: #0a0a0a;
+$terminal-gray: #1a1a1a;
+$terminal-border: #333333;
+$dos-blue: #0000aa;
+$dos-cyan: #00aaaa;
+
+// Fonts
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+
+// Animations
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes terminalGlow {
+  0%, 100% { text-shadow: 0 0 10px currentColor; }
+  50% { text-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+}
+
+@keyframes scanlines {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes typing {
+  0% { width: 0; opacity: 0; }
+  1% { opacity: 1; }
+  100% { width: 100%; opacity: 1; }
+}
+
+@keyframes cursorBlink {
+  0%, 49% { border-right: 3px solid $terminal-green; }
+  50%, 100% { border-right: 3px solid transparent; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+// Main container
+.webringPage {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+  padding: 2rem;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  color: $terminal-green;
+  position: relative;
+  
+  // CRT screen effect
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 2px,
+      rgba(0, 255, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  // Scanline effect
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(180deg, 
+      transparent 0%, 
+      rgba(0, 255, 0, 0.1) 50%, 
+      transparent 100%
+    );
+    animation: scanlines 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+// Terminal window
+.retroTerminal {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: $terminal-gray;
+  border: 3px solid $terminal-border;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 
+    0 0 40px rgba(0, 255, 0, 0.2),
+    inset 0 0 20px rgba(0, 0, 0, 0.8);
+  position: relative;
+  z-index: 2;
+  
+  .terminalHeader {
+    background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+    border-bottom: 2px solid $terminal-border;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px 5px 0 0;
+    
+    .terminalButtons {
+      display: flex;
+      gap: 0.5rem;
+      
+      span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: block;
+        
+        &.close {
+          background: #ff5f56;
+        }
+        
+        &.minimize {
+          background: #ffbd2e;
+        }
+        
+        &.maximize {
+          background: #27c93f;
+        }
+      }
+    }
+    
+    .terminalTitle {
+      color: $terminal-amber;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px $terminal-amber;
+    }
+    
+    .terminalTime {
+      color: $terminal-cyan;
+      font-size: 0.9rem;
+      font-family: 'VT323', monospace;
+    }
+  }
+}
+
+// Page header
+.pageHeader {
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 2px solid $terminal-border;
+  background: rgba(0, 0, 0, 0.5);
+  
+  .asciiArt {
+    color: $terminal-amber;
+    margin-bottom: 1rem;
+    
+    pre {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      margin: 0;
+      color: $terminal-cyan;
+      text-shadow: 0 0 5px $terminal-cyan;
+      
+      @media (max-width: 768px) {
+        font-size: 0.5rem;
+      }
+    }
+  }
+  
+  .title {
+    color: $terminal-green;
+    font-size: 2.5rem;
+    margin: 1rem 0;
+    font-family: 'VT323', monospace;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: terminalGlow 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    
+    .blinkingCursor {
+      animation: blink 1s infinite;
+      color: $terminal-amber;
+    }
+    
+    .version {
+      font-size: 0.5em;
+      color: $terminal-cyan;
+      background: rgba(0, 255, 255, 0.1);
+      padding: 0.2rem 0.5rem;
+      border: 1px solid $terminal-cyan;
+    }
+  }
+  
+  .subtitle {
+    margin-top: 1rem;
+    
+    p {
+      color: $terminal-cyan;
+      font-size: 1rem;
+      margin: 0.5rem 0;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 5px $terminal-cyan;
+    }
+    
+    .subtitleSmall {
+      color: $terminal-amber;
+      font-size: 0.85rem;
+      opacity: 0.8;
+      letter-spacing: 3px;
+      animation: pulse 3s infinite;
+    }
+  }
+}
+
+// Navigation section
+.navigationSection {
+  margin: 2rem 0;
+  
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid $terminal-border;
+    border-bottom: none;
+    
+    .sectionIcon {
+      color: $terminal-amber;
+      font-size: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+    
+    h2 {
+      color: $terminal-green;
+      margin: 0;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      flex: 1;
+    }
+  }
+}
+
+// Stats panel
+.statsPanel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid $terminal-border;
+  
+  .statBox {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+    border: 1px solid $terminal-cyan;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: $terminal-cyan;
+      animation: scanlines 3s linear infinite;
+    }
+    
+    .statLabel {
+      color: $terminal-cyan;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+    
+    .statValue {
+      color: $terminal-green;
+      font-size: 1.5rem;
+      font-weight: bold;
+      font-family: 'VT323', monospace;
+      text-shadow: 0 0 10px $terminal-green;
+      
+      &.online {
+        color: $terminal-green;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        
+        .statusDot {
+          width: 8px;
+          height: 8px;
+          background: $terminal-green;
+          border-radius: 50%;
+          animation: blink 1s infinite;
+          box-shadow: 0 0 10px $terminal-green;
+        }
+      }
+    }
+  }
+}
+
+// Control panel
+.controlPanel {
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid $terminal-border;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  
+  .filterSection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    
+    .filterGroup {
+      .filterLabel {
+        color: $terminal-amber;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        .labelIcon {
+          color: $terminal-cyan;
+          animation: pulse 2s infinite;
+        }
+      }
+      
+      .retroSelect {
+        width: 100%;
+        background: $terminal-dark;
+        border: 2px solid $terminal-cyan;
+        color: $terminal-green;
+        padding: 0.5rem;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 0.9rem;
+        cursor: pointer;
+        
+        &:focus {
+          outline: none;
+          border-color: $terminal-amber;
+          box-shadow: 0 0 10px $terminal-amber;
+        }
+        
+        option {
+          background: $terminal-dark;
+          color: $terminal-green;
+        }
+      }
+      
+      .viewButtons {
+        display: flex;
+        gap: 0.5rem;
+        
+        .viewButton {
+          flex: 1;
+          background: $terminal-dark;
+          border: 2px solid $terminal-gray;
+          color: $terminal-green;
+          padding: 0.5rem;
+          cursor: pointer;
+          font-size: 1.2rem;
+          transition: all 0.2s;
+          
+          &:hover {
+            border-color: $terminal-cyan;
+            text-shadow: 0 0 10px $terminal-cyan;
+          }
+          
+          &.active {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: $terminal-cyan;
+            color: $terminal-cyan;
+            box-shadow: 0 0 10px $terminal-cyan;
+          }
+        }
+      }
+    }
+  }
+  
+  .searchSection {
+    .searchLabel {
+      color: $terminal-amber;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      .labelIcon {
+        font-size: 1.2rem;
+      }
+    }
+    
+    .searchBar {
+      display: flex;
+      gap: 0.5rem;
+      
+      .searchInput {
+        flex: 1;
+        background: $terminal-dark;
+        border: 2px solid $terminal-cyan;
+        color: $terminal-green;
+        padding: 0.75rem;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 1rem;
+        
+        &::placeholder {
+          color: rgba(0, 255, 0, 0.5);
+        }
+        
+        &:focus {
+          outline: none;
+          border-color: $terminal-amber;
+          box-shadow: 0 0 10px $terminal-amber;
+        }
+      }
+      
+      .searchButton {
+        background: linear-gradient(180deg, #003030 0%, #002020 100%);
+        border: 2px solid $terminal-cyan;
+        color: $terminal-cyan;
+        padding: 0.75rem 1.5rem;
+        font-family: 'Share Tech Mono', monospace;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s;
+        
+        &:hover {
+          background: linear-gradient(180deg, #004040 0%, #003030 100%);
+          box-shadow: 0 0 15px $terminal-cyan;
+          transform: translateY(-2px);
+        }
+        
+        &:active {
+          transform: translateY(0);
+        }
+      }
+    }
+  }
+}
+
+// Sites section
+.sitesSection {
+  margin: 2rem 0;
+  
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid $terminal-border;
+    border-bottom: none;
+    
+    .sectionIcon {
+      color: $terminal-amber;
+      font-size: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+    
+    h2 {
+      color: $terminal-green;
+      margin: 0;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      flex: 1;
+    }
+    
+    .addButton {
+      background: linear-gradient(180deg, #303000 0%, #202000 100%);
+      border: 2px solid $terminal-amber;
+      color: $terminal-amber;
+      padding: 0.5rem 1rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: linear-gradient(180deg, #404000 0%, #303000 100%);
+        box-shadow: 0 0 15px $terminal-amber;
+      }
+    }
+  }
+}
+
+// Sites list
+.sitesList {
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid $terminal-border;
+  border-top: none;
+  padding: 1.5rem;
+  min-height: 300px;
+  
+  &.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  &.list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  &.compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 0.75rem;
+    
+    .siteCard {
+      padding: 0.75rem;
+      
+      .siteDescription {
+        display: none;
+      }
+      
+      .siteTags {
+        display: none;
+      }
+    }
+  }
+}
+
+// Site card
+.siteCard {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+  border: 2px solid $terminal-gray;
+  padding: 1.5rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $terminal-cyan, transparent);
+    animation: scanlines 4s linear infinite;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, 
+      transparent 0%, 
+      rgba(0, 255, 0, 0.01) 50%, 
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  
+  &:hover {
+    border-color: $terminal-cyan;
+    box-shadow: 
+      0 0 20px rgba(0, 255, 255, 0.3),
+      inset 0 0 10px rgba(0, 255, 255, 0.1);
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #1f1f1f 0%, #0f0f0f 100%);
+    
+    &::after {
+      background: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(0, 255, 255, 0.03) 50%, 
+        transparent 100%
+      );
+    }
+    
+    .siteName a {
+      text-shadow: 0 0 15px $terminal-amber;
+    }
+    
+    .siteIcon {
+      transform: scale(1.1) rotate(5deg);
+    }
+  }
+  
+  .siteHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    
+    .siteIcon {
+      font-size: 1.5rem;
+      color: $terminal-purple;
+      animation: pulse 3s infinite;
+    }
+    
+    .siteName {
+      flex: 1;
+      margin: 0;
+      
+      a {
+        color: $terminal-amber;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        transition: all 0.2s;
+        text-shadow: 0 0 5px $terminal-amber;
+        
+        &:hover {
+          color: $terminal-green;
+        }
+      }
+    }
+  }
+  
+  .siteDescription {
+    color: $terminal-green;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    opacity: 0.9;
+  }
+  
+  .siteMeta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    
+    .category {
+      color: $terminal-cyan;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    
+    .date {
+      color: $terminal-purple;
+    }
+    
+    .owner {
+      color: $terminal-amber;
+    }
+  }
+  
+  .siteTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    
+    .tag {
+      background: rgba(0, 255, 255, 0.1);
+      border: 1px solid $terminal-cyan;
+      color: $terminal-cyan;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: rgba(0, 255, 255, 0.2);
+        box-shadow: 0 0 10px $terminal-cyan;
+      }
+    }
+  }
+  
+  .siteActions {
+    .visitButton {
+      background: linear-gradient(180deg, #003000 0%, #002000 100%);
+      border: 2px solid $terminal-green;
+      color: $terminal-green;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: linear-gradient(180deg, #004000 0%, #003000 100%);
+        box-shadow: 0 0 15px $terminal-green;
+        transform: translateX(5px);
+      }
+    }
+  }
+}
+
+// Loading, error, empty states
+.loadingState,
+.errorState,
+.emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: $terminal-green;
+  
+  .loadingAnimation {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    
+    span {
+      width: 12px;
+      height: 12px;
+      background: $terminal-green;
+      animation: pulse 1.4s infinite;
+      
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+  
+  .errorIcon,
+  .emptyIcon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: pulse 2s infinite;
+  }
+  
+  .errorIcon {
+    color: $terminal-red;
+  }
+  
+  .emptyIcon {
+    color: $terminal-gray;
+    opacity: 0.5;
+  }
+  
+  .retryButton {
+    background: linear-gradient(180deg, #300000 0%, #200000 100%);
+    border: 2px solid $terminal-red;
+    color: $terminal-red;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.2s;
+    
+    &:hover {
+      background: linear-gradient(180deg, #400000 0%, #300000 100%);
+      box-shadow: 0 0 15px $terminal-red;
+    }
+  }
+  
+  p {
+    margin: 0.5rem 0;
+    text-transform: uppercase;
+  }
+  
+  small {
+    color: $terminal-cyan;
+    opacity: 0.8;
+  }
+}
+
+// Add form section
+.addFormSection {
+  margin: 2rem 0;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid $terminal-amber;
+  
+  .formHeader {
+    padding: 1rem;
+    background: linear-gradient(180deg, #302000 0%, #201000 100%);
+    border-bottom: 2px solid $terminal-amber;
+    
+    h2 {
+      color: $terminal-amber;
+      margin: 0;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px $terminal-amber;
+    }
+  }
+  
+  .addForm {
+    padding: 2rem;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    
+    .formGroup {
+      .formLabel {
+        color: $terminal-cyan;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        display: block;
+        letter-spacing: 1px;
+      }
+      
+      .formInput,
+      .formTextarea,
+      .formSelect {
+        width: 100%;
+        background: $terminal-dark;
+        border: 2px solid $terminal-cyan;
+        color: $terminal-green;
+        padding: 0.75rem;
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 1rem;
+        
+        &::placeholder {
+          color: rgba(0, 255, 0, 0.5);
+        }
+        
+        &:focus {
+          outline: none;
+          border-color: $terminal-amber;
+          box-shadow: 0 0 10px $terminal-amber;
+        }
+      }
+      
+      .formTextarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+    }
+    
+    .submitButton {
+      background: linear-gradient(180deg, #303000 0%, #202000 100%);
+      border: 2px solid $terminal-amber;
+      color: $terminal-amber;
+      padding: 1rem 2rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 2px;
+      
+      &:hover {
+        background: linear-gradient(180deg, #404000 0%, #303000 100%);
+        box-shadow: 0 0 20px $terminal-amber;
+        transform: translateY(-2px);
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// Page footer
+.pageFooter {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid $terminal-border;
+  text-align: center;
+  
+  .footerArt {
+    pre {
+      color: $terminal-cyan;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      margin: 0;
+      text-shadow: 0 0 5px $terminal-cyan;
+      
+      @media (max-width: 768px) {
+        font-size: 0.6rem;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .webringPage {
+    padding: 1rem;
+  }
+  
+  .retroTerminal {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  
+  .pageHeader {
+    padding: 1rem;
+    
+    .title {
+      font-size: 1.5rem;
+      flex-direction: column;
+    }
+  }
+  
+  .controlPanel {
+    padding: 1rem;
+    
+    .filterSection {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .sitesList {
+    &.grid {
+      grid-template-columns: 1fr;
+    }
+    
+    &.compact {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .addForm {
+    padding: 1rem;
+  }
+}

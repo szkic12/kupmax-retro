@@ -1,0 +1,39 @@
+// ======================================================
+// GLOBAL COLOR PALETTE - SINGLE SOURCE OF TRUTH
+// ======================================================
+
+// Main Project Theme Colors
+$color-primary: #007bff; // Standard, accessible blue
+$color-secondary: #6c757d;
+$color-success: #28a745;
+$color-danger: #dc3545;
+$color-warning: #ffc107;
+$color-info: #17a2b8;
+$color-white: #ffffff;
+$color-black: #000000;
+
+// Grayscale Palette (Inspired by Bootstrap)
+$color-gray-50: #f8f9fa;
+$color-gray-100: #f1f3f5;
+$color-gray-200: #e9ecef;
+$color-gray-300: #dee2e6;
+$color-gray-400: #ced4da;
+$color-gray-500: #adb5bd;
+$color-gray-600: #6c757d;
+$color-gray-700: #495057;
+$color-gray-800: #343a40;
+$color-gray-900: #212529;
+
+// Win95 Color Palette (for retro components)
+$win95-dark: #000000;
+$win95-light: #ffffff;
+$win95-gray: #c0c0c0;
+$win95-dkgray: #808080;
+$win95-title: #000080;
+
+// --- Aliases found during audit ---
+$win95-blue: $win95-title;
+$win95-dark-gray: $win95-dkgray;
+$win95-light-gray: #dfdfdf; // Unique value, not an alias
+$win95-black: $win95-dark;
+$win95-white: $win95-light;
